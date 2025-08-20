@@ -1,6 +1,6 @@
-from models.git import Git
+from git import Git
 import requests
-from .utils import *
+from utils import *
 
 
 def pegar_repositorios_remotos(usuario: str) -> list[str]:

@@ -3,7 +3,7 @@ import platform
 import subprocess
 import json
 import base64
-from typing import Union
+from typing import Optional, Union
 from cryptography.fernet import Fernet
 from multiprocessing import Process
 
@@ -80,7 +80,7 @@ def pegar_diretorio_atual() -> str:
     return os.getcwd()
 
 
-def diretorio_atual_formatado(caminho_diretorio: str) -> None:
+def diretorio_atual_formatado(caminho_diretorio: str) -> str:
     """Retorna o nome do diretório atual formatado.
 
     O nome do diretório é formatado com cores para indicar se o diretório
@@ -97,7 +97,7 @@ def diretorio_atual_formatado(caminho_diretorio: str) -> None:
     return nome_diretorio
 
 
-def formatar_info_configurada(label: str, valor: str, display: str) -> str:
+def formatar_info_configurada(label: str, valor: Optional[str], display: Optional[str]) -> str:
     """Formata a informação se configurada para exibição com cores."""
     if valor:
         return f"{label} {Cor.GREEN}{display}{Cor.ENDC}"

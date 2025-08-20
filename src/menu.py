@@ -1,15 +1,15 @@
-from models.git import Git
-from utils.utils import *
-from utils.git_utils import executar_comando_pedindo_branch, escolher_repositorio
+from git import Git
+from utils import *
+from git_utils import executar_comando_pedindo_branch, escolher_repositorio
 
 
-def imprimir_menu_principal_completo(git: Git) -> str:
+def imprimir_menu_principal_completo(git: Git) -> None:
     """Retorna ultimo diretorio"""
     clear_terminal()
     imprimir_opcoes_settings(git)
 
-    print(f"\nRepositorio: {diretorio_atual_formatado(git.repositorio)}")
-    if eh_um_repositorio(git.repositorio) and (
+    print(f"\nRepositorio: {diretorio_atual_formatado(str(git.repositorio))}")
+    if eh_um_repositorio(str(git.repositorio)) and (
         branch_atual := git.get_current_branch()
     ):
         print(f"Branch: {Cor.GREEN}<{branch_atual}>{Cor.ENDC}")
@@ -52,9 +52,9 @@ def imprimir_menu_branches() -> None:
 
 
 def imprimir_opcoes_settings(git: Git) -> None:
-    print(formatar_info_configurada("1. Usuario:", git.name, git.name))
-    print(formatar_info_configurada("2. Email:", git.email, git.email))
-    print(formatar_info_configurada("3. Token:", git.token, "configurado"))
+    print(formatar_info_configurada(label="1. Usuario:", valor=git.name, display=git.name))
+    print(formatar_info_configurada(label="2. Email:", valor=git.email, display=git.email))
+    print(formatar_info_configurada(label="3. Token:", valor=git.token, display="configurado"))
 
 
 def opcao_settings(git: Git) -> None:
@@ -95,7 +95,7 @@ def opcao_settings(git: Git) -> None:
             if not token:
                 git.token = None
             else:
-                fernet_key = decode_to_bytes(git.fernet_key)
+                fernet_key = decode_to_bytes(str(git.fernet_key))
                 token = criptografar(token, fernet_key)
                 token = encode_to_string(token)
                 git.token = token

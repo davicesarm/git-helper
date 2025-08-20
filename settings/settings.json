@@ -1,7 +1,1 @@
-{
-    "name": null,
-    "email": null,
-    "token": null,
-    "fernet_key": null,
-    "repositorio": null
-}
+{"name": null, "email": null, "token": null, "fernet_key": "MkhaRmNHZU43bTZEWE1jMjU4eS1mMGVFb01nZnZISUdmazhzQktZNFcwMD0=", "repositorio": "/home/dc/dev/git-helper"}

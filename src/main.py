@@ -1,7 +1,7 @@
-from models.git import Git
-from utils.utils import *
-from utils.git_utils import *
-from app.menu import *
+from git import Git
+from utils import *
+from git_utils import *
+from menu import *
 
 
 def main() -> None:
@@ -17,7 +17,7 @@ def main() -> None:
     git = Git(**settings)
     git.set_safe_directory()
     ultimo_diretorio = git.repositorio
-    trocar_para_diretorio_especifico(git.repositorio)
+    trocar_para_diretorio_especifico(str(git.repositorio))
     git.repositorio = pegar_diretorio_atual()
     # Inicio do programa
     while True:
@@ -65,3 +65,6 @@ def main() -> None:
             break
         else:
             continue
+        
+if __name__ == "__main__":
+    main()

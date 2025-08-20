@@ -1,15 +1,15 @@
-from utils.utils import descriptografar, decode_to_bytes, Cor
+from utils import descriptografar, decode_to_bytes, Cor
 import subprocess
-
+from typing import Optional
 
 class Git:
     def __init__(
         self,
-        name: str = None,
-        email: str = None,
-        token: str = None,
-        fernet_key: str = None,
-        repositorio: str = None,
+        name: Optional[str] = None,
+        email: Optional[str] = None,
+        token: Optional[str] = None,
+        fernet_key: Optional[str] = None,
+        repositorio: Optional[str] = None,
     ) -> None:
         self.name = name
         self.email = email
@@ -35,8 +35,8 @@ class Git:
     def push(self, branch: str) -> None:
         if self.token:
             token = decode_to_bytes(self.token)
-            fernet_key = decode_to_bytes(self.fernet_key)
-            token = descriptografar(token, fernet_key)
+            fernet_key = decode_to_bytes(str(self.fernet_key))
+            token = descriptografar(str(token), fernet_key)
             repo_url = self.get_repo_url()
             url_with_token = repo_url.replace(
                 "https://", f"https://{self.name}:{token}@", 1
