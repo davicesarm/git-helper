@@ -112,7 +112,7 @@ def opcao_settings(git: Git) -> None:
                 token = encode_to_string(token)
                 git.token = token
 
-        salvar_em_background(git.__dict__)
+        salvar_em_background(git.settings)
 
 
 def opcao_branches(git: Git) -> None:

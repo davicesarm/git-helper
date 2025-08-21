@@ -9,7 +9,7 @@ from utils.terminal import Cor, clear_terminal, esperar_enter, open_vscode
 
 class GitHelper:
     def __init__(self):
-        self.settings = pegar_settings_json(Git().__dict__)
+        self.settings = pegar_settings_json(Git().settings)
         self.git = Git(
             name=self.settings.get("name"),
             email=self.settings.get("email"),
@@ -32,7 +32,7 @@ class GitHelper:
         while True:
             imprimir_menu_principal_completo(self.git)
             if self.git.repositorio != self.ultimo_diretorio:
-                salvar_em_background(self.git.__dict__)
+                salvar_em_background(self.git.settings)
             self.ultimo_diretorio = self.git.repositorio
             opcao = input(f"{Cor.UNDER}Escolha uma opção:{Cor.ENDC} ").strip().lower()
 
