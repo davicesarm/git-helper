@@ -1,4 +1,5 @@
-from utils import descriptografar, decode_to_bytes, Cor
+from utils.terminal import Cor
+from utils.criptografia import descriptografar, decode_to_bytes
 import subprocess
 from typing import Optional
 
@@ -16,6 +17,16 @@ class Git:
         self.token = token
         self.fernet_key = fernet_key
         self.repositorio = repositorio
+
+    @property
+    def settings(self) -> dict[str, Optional[str]]:
+        return {
+            "name": self.name,
+            "email": self.email,
+            "token": self.token,
+            "fernet_key": self.fernet_key,
+            "repositorio": self.repositorio,
+        }
 
     def add(self) -> None:
         subprocess.run("git add .", shell=True)

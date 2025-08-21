@@ -1,6 +1,10 @@
+from typing import Optional
 from git import Git
-from utils import *
-from git_utils import executar_comando_pedindo_branch, escolher_repositorio
+from utils.criptografia import criptografar, decode_to_bytes, encode_to_string
+from utils.diretorios import *
+from utils.git_utils import escolher_repositorio, executar_comando_pedindo_branch
+from utils.persistencia import salvar_em_background
+from utils.terminal import Cor, clear_terminal, esperar_enter
 
 
 def imprimir_menu_principal_completo(git: Git) -> None:
@@ -50,6 +54,14 @@ def imprimir_menu_branches() -> None:
     for opcao in opcoes:
         print(opcao)
 
+
+def formatar_info_configurada(label: str, valor: Optional[str], display: Optional[str]) -> str:
+    """Formata a informação se configurada para exibição com cores."""
+    if valor:
+        return f"{label} {Cor.GREEN}{display}{Cor.ENDC}"
+    else:
+        return f"{label} {Cor.WARNING}não configurado{Cor.ENDC}"
+    
 
 def imprimir_opcoes_settings(git: Git) -> None:
     print(formatar_info_configurada(label="1. Usuario:", valor=git.name, display=git.name))

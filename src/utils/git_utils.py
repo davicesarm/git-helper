@@ -1,7 +1,7 @@
 from git import Git
 import requests
-from utils import *
-
+from .terminal import Cor, esperar_enter, clear_terminal
+from .diretorios import trocar_para_diretorio_especifico, pegar_diretorio_atual, imprimir_diretorios
 
 def pegar_repositorios_remotos(usuario: str) -> list[str]:
     """Pega a lista de repositórios de um usuário no GitHub."""
