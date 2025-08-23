@@ -47,7 +47,7 @@ class Git:
         if self.token:
             token = decode_to_bytes(self.token)
             fernet_key = decode_to_bytes(str(self.fernet_key))
-            token = descriptografar(str(token), fernet_key)
+            token = descriptografar(token, fernet_key)
             repo_url = self.get_repo_url()
             url_with_token = repo_url.replace(
                 "https://", f"https://{self.name}:{token}@", 1

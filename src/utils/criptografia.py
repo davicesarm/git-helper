@@ -13,7 +13,7 @@ def criptografar(msg: str, key: bytes) -> bytes:
     return criptografada
 
 
-def descriptografar(msg_criptografada: str, key: bytes) -> str:
+def descriptografar(msg_criptografada: bytes, key: bytes) -> str:
     """Descriptografa uma mensagem usando a chave Fernet fornecida."""
     fernet = Fernet(key)
     decrypted_message = fernet.decrypt(msg_criptografada).decode()
